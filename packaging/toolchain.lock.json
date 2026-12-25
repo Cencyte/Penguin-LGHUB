@@ -123,7 +123,7 @@
     {
       "package": "libntfs-3g89t64",
       "version": "1:2022.10.3-5+deb13u2",
-      "url": "https://deb.debian.org/debian/pool/main/n/ntfs-3g/libntfs-3g89t64_2022.10.3-5+deb13u2_amd64.deb",
+      "url": "https://snapshot.debian.org/archive/debian-security/20260715T200003Z/pool/updates/main/n/ntfs-3g/libntfs-3g89t64_2022.10.3-5%2Bdeb13u2_amd64.deb",
       "local_name": "libntfs-3g89t64_2022.10.3-5+deb13u2_amd64.deb",
       "size": 166788,
       "sha256": "74641ea68ec67b37781435f0335b49747e300c4fd2ead3fdbb02d7a03569c5a3",

@@ -260,7 +260,8 @@ class UninstallTests(unittest.TestCase):
         self.assertEqual(list(directory.iterdir()),[])
 
     def test_package_selection_uses_os_identity_not_command_priority(self):
-        for distro, manager in [('manjaro', 'pacman'), ('cachyos', 'pacman'), ('bazzite', 'rpm')]:
+        for distro, manager in [('arch', 'pacman'), ('manjaro', 'pacman'),
+                                ('cachyos', 'pacman'), ('bazzite', 'rpm')]:
             with self.subTest(distro=distro), \
                  patch.object(host_preflight, 'os_identity', return_value={'ID': distro}), \
                  patch.object(host_preflight.shutil, 'which', side_effect=lambda n: '/bin/' + n), \

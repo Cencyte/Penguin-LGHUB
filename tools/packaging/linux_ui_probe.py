@@ -135,6 +135,12 @@ def probe(candidate, root, wine, test_tools, output):
     report = output / 'ui-verification.json'
     if report.exists():
         print(report.read_text())
+    if result.returncode:
+        child_log = output / 'probe.log'
+        if child_log.is_file() and not child_log.is_symlink():
+            lines = child_log.read_text(errors='replace').splitlines()
+            print('UI probe child log (last 100 lines):')
+            print('\n'.join(lines[-100:]))
     result.check_returncode()
 
 

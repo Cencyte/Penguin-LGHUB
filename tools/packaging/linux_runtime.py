@@ -34,8 +34,14 @@ def official_url(url):
 
 def support_url(url):
     u = urllib.parse.urlsplit(url)
-    if (u.scheme != 'https' or u.netloc != 'deb.debian.org' or u.query or u.fragment
-            or not re.fullmatch(r'/debian(?:-security)?/pool/(?:updates/)?main/[a-z0-9][a-z0-9+./_%~:-]*_(?:amd64|all)\.deb', u.path)
+    debian_pool = (u.netloc == 'deb.debian.org' and re.fullmatch(
+        r'/debian(?:-security)?/pool/(?:updates/)?main/[-A-Za-z0-9+._%~/]+_(?:amd64|all)\.deb', u.path))
+    snapshot_archive = (u.netloc == 'snapshot.debian.org' and re.fullmatch(
+        r'/archive/debian(?:-security)?/\d{8}T\d{6}Z/pool/(?:updates/)?main/[-A-Za-z0-9+._%~/]+_(?:amd64|all)\.deb', u.path))
+    snapshot_file = (u.netloc == 'snapshot.debian.org' and re.fullmatch(
+        r'/file/[0-9a-f]{40}/[-A-Za-z0-9+._%~]+\.deb', u.path))
+    if (u.scheme != 'https' or u.query or u.fragment
+            or not (debian_pool or snapshot_archive or snapshot_file)
             or '..' in urllib.parse.unquote(u.path).split('/')):
         raise ValueError('Expected an official pinned Debian package')
     return url

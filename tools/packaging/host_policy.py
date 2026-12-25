@@ -5,7 +5,7 @@ uses measured capabilities, session type and an explicitly selected engine.
 """
 from pathlib import Path
 
-PACKAGE_FAMILY = {'manjaro': 'arch', 'cachyos': 'arch', 'bazzite': 'rpm'}
+PACKAGE_FAMILY = {'arch': 'arch', 'manjaro': 'arch', 'cachyos': 'arch', 'bazzite': 'rpm'}
 PACKAGE_QUERIES = {
     'arch': ('pacman', '-Q', 'kwin', 'plasma-workspace', 'xorg-xwayland', 'libei',
              'xdg-desktop-portal', 'xdg-desktop-portal-kde', 'pipewire',

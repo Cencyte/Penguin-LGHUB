@@ -8,6 +8,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import tempfile
 
 from host_policy import PACKAGE_FAMILY, os_identity, package_query
 
@@ -40,7 +41,7 @@ def inventory(env=None, sysroot=Path('/sys'), progress=None, result=None):
     progress('System', 'Check operating system, CPU and Python requirements')
     identity=os_identity()
     distro=identity.get('ID','')
-    if distro not in PACKAGE_FAMILY:errors.append('Initial release targets Manjaro, CachyOS and Bazzite.')
+    if distro not in PACKAGE_FAMILY:errors.append('No package policy is defined for this distribution.')
     if platform.machine()!='x86_64':errors.append('The pinned runtime requires x86_64.')
     if sys.version_info<(3,12):errors.append('Python 3.12 or newer is required.')
     progress('Desktop', 'Check the active desktop session')
@@ -96,6 +97,28 @@ def inventory(env=None, sysroot=Path('/sys'), progress=None, result=None):
         errors.append('User namespace test could not run: bwrap is missing.')
     if report['namespace_probe'] and report['namespace_probe']['status']:
         errors.append('User namespace test failed; inspect the logged error and SELinux audit, without disabling policy.')
+    progress('Verify', 'Test the isolated overlay filesystem needed by UI validation')
+    if executables['bwrap']:
+        with tempfile.TemporaryDirectory(prefix='penguin-overlay-probe-') as temp:
+            probe=Path(temp)
+            lower_a=probe/'bin-system';lower_b=probe/'bin-test';merged_bin=probe/'merged-bin'
+            lower_c=probe/'x11-system';lower_d=probe/'x11-test';merged_x11=probe/'merged-x11'
+            for directory in (lower_a,lower_b,merged_bin,lower_c,lower_d,merged_x11):
+                directory.mkdir()
+            report['overlay_probe']=capture(['bwrap','--unshare-all','--ro-bind','/','/',
+                '--overlay-src',str(lower_a),'--overlay-src',str(lower_b),
+                '--ro-overlay',str(merged_bin),
+                '--overlay-src',str(lower_c),'--overlay-src',str(lower_d),
+                '--ro-overlay',str(merged_x11),
+                '--','/usr/bin/true'])
+    else:
+        report['overlay_probe']=None
+    if report['overlay_probe'] is None:
+        errors.append('UI isolation check could not run: bwrap is missing.')
+    elif report['overlay_probe']['status']:
+        detail=report['overlay_probe']['output']
+        errors.append('The bwrap overlay probe failed; isolated UI validation requires overlay mounts.' +
+                      ((' ' + detail) if detail else ''))
     finish()
     return report
 
