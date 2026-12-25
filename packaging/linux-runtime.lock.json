@@ -115,7 +115,7 @@
       "purpose": "SDK-resolved Debian dependency; private extraction only"
     },
     {
-      "url": "https://deb.debian.org/debian-security/pool/updates/main/j/jpeg-xl/libjxl0.11_0.11.2-0.1%7edeb13u3_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/j/jpeg-xl/libjxl0.11_0.11.2-0.1%7edeb13u3_amd64.deb",
       "local_name": "libjxl0.11_0.11.2-0.1~deb13u3_amd64.deb",
       "size": 1133480,
       "sha256": "ddcb149f875b2ed6ab9160c59c1f46eef48b821005033e574dc829e6deacc26e",
@@ -155,7 +155,7 @@
       "purpose": "SDK-resolved Debian dependency; private extraction only"
     },
     {
-      "url": "https://deb.debian.org/debian-security/pool/updates/main/libr/librsvg/librsvg2-2_2.60.0%2bdfsg-1%2bdeb13u1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/libr/librsvg/librsvg2-2_2.60.0%2bdfsg-1%2bdeb13u1_amd64.deb",
       "local_name": "librsvg2-2_2.60.0+dfsg-1+deb13u1_amd64.deb",
       "size": 1794824,
       "sha256": "5f68f720eccefebda3855a30007cab9d7662042ccbc01c126aa5f697ae6e5791",
@@ -525,7 +525,7 @@
       "purpose": "SDK-resolved Debian dependency; private extraction only"
     },
     {
-      "url": "https://deb.debian.org/debian-security/pool/updates/main/libh/libheif/libheif-plugin-libde265_1.23.6-2%7edeb13u1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/libh/libheif/libheif-plugin-libde265_1.23.6-2%7edeb13u1_amd64.deb",
       "local_name": "libheif-plugin-libde265_1.23.6-2~deb13u1_amd64.deb",
       "size": 20876,
       "sha256": "87ceca51500055813fb4f435423df0290461e5e1104b8581ed71afb8620581c5",
@@ -535,7 +535,7 @@
       "purpose": "SDK-resolved Debian dependency; private extraction only"
     },
     {
-      "url": "https://deb.debian.org/debian-security/pool/updates/main/libh/libheif/libheif-plugin-dav1d_1.23.6-2%7edeb13u1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/libh/libheif/libheif-plugin-dav1d_1.23.6-2%7edeb13u1_amd64.deb",
       "local_name": "libheif-plugin-dav1d_1.23.6-2~deb13u1_amd64.deb",
       "size": 23368,
       "sha256": "952194072fd0fb66bf8923fab262f38bb008dfaee53f351828c27b907e0fa4cd",
@@ -545,7 +545,7 @@
       "purpose": "SDK-resolved Debian dependency; private extraction only"
     },
     {
-      "url": "https://deb.debian.org/debian-security/pool/updates/main/libh/libheif/libheif1_1.23.6-2%7edeb13u1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/libh/libheif/libheif1_1.23.6-2%7edeb13u1_amd64.deb",
       "local_name": "libheif1_1.23.6-2~deb13u1_amd64.deb",
       "size": 828232,
       "sha256": "66e992705f29ebc4499b7b9c142f2ed92cfca1e17df81b7a646c82d42cd28864",
@@ -645,7 +645,7 @@
       "purpose": "SDK-resolved Debian dependency; private extraction only"
     },
     {
-      "url": "https://deb.debian.org/debian-security/pool/updates/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-0_1.26.2-1%2bdeb13u2_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-0_1.26.2-1%2bdeb13u2_amd64.deb",
       "local_name": "libgstreamer-plugins-base1.0-0_1.26.2-1+deb13u2_amd64.deb",
       "size": 996672,
       "sha256": "b476f0e622edf46394c8f7eb40032a5db30d60eccae3332d2cd8d03ac65b8a8a",

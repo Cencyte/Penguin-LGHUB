@@ -47,6 +47,20 @@ class LinuxRuntimeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validator(bad)
 
+    def test_debian_snapshot_package_urls_are_immutable_and_official(self):
+        archive = ('https://snapshot.debian.org/archive/debian-security/20260715T200003Z/'
+                   'pool/updates/main/n/ntfs-3g/libntfs-3g89t64_2022.10.3-5%2Bdeb13u2_amd64.deb')
+        resolved = ('https://snapshot.debian.org/file/c9d972d9c73fcb0423b0afa019726c4613515233/'
+                    'libntfs-3g89t64_2022.10.3-5%2Bdeb13u2_amd64.deb')
+        self.assertEqual(m.support_url(archive), archive)
+        self.assertEqual(m.support_url(resolved), resolved)
+        for bad in (archive.replace('snapshot.debian.org', 'snapshot.debian.org.evil'),
+                    archive.replace('20260715T200003Z', 'latest'),
+                    resolved.replace('c9d972d9c73fcb0423b0afa019726c4613515233', 'not-a-hash'),
+                    resolved + '?mirror=elsewhere'):
+            with self.assertRaises(ValueError):
+                m.support_url(bad)
+
     def test_runtime_archive_refuses_escape_duplicate_and_device(self):
         cases = [[('../escape', b'x', 'file')],
                  [(m.DEPOT + '/link', '/etc', 'link')],

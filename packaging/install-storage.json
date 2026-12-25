@@ -2,10 +2,10 @@
   "schema": 1,
   "basis": "Offline lifetime analysis of pinned source installer; completed Bazzite files rounded to 4 KiB, with every hardlink/reflink copy counted separately. Component budgets include compilation/replacement scratch; no compression or link savings assumed. Planning budget, not a measured live peak or filesystem quota. Full public catalog audit 2026-11-09: depot/stage sizes measured; candidate, desktop and UI budgets include both extracted depots and retained archives. UI validation now precedes desktop cloning so three prefixes never coexist.",
   "recipe_locks": {
-    "packaging/toolchain.lock.json": "7d29ad276cbadf743e17772d607c1ca82a8c5e6cebfb1ea018872ffafbc2fac2",
-    "packaging/linux-sdk.lock.json": "d337f2016b24d8d8da022fa4d5fde867a9ef0323dc2d974b1d726e7ed782dcba",
+    "packaging/toolchain.lock.json": "ca899f419f5b5034168191852226a6ca9dba8bd38de8dd8cc6cc49b1faf2018d",
+    "packaging/linux-sdk.lock.json": "9067460ab405c6ac95cd96afeee28f7b76676e90c1662359aaab5f78c10b9b60",
     "packaging/wine-runtime.lock.json": "e6240889c5f1eb5532cfe815a447c9a553a133aa7b23c4cda6a77085964efe24",
-    "packaging/linux-runtime.lock.json": "2176527a287d94b7490683d8c09f1f99be36aa747825f5df2c5720960de16a79",
+    "packaging/linux-runtime.lock.json": "dc5f9538fa2a2ebc8cbed425b7d1d0578537551ca6d7dafee20302aa6617fa86",
     "packaging/linux-test-tools.lock.json": "8615825689dbf0ef10d123fb058787eb8a50c249ef2be60b47ad0ffd1972b88e",
     "packaging/windows-acquisition.lock.json": "a427e2350a75ae3112def6da0ac861b721da4219194449b70993536de984a41b",
     "packaging/logitech-depots.lock.json": "1d149ebf663a9a6a15144ae8b39c48b5928c7ce7490cd7cbca7ed3ba5e063384"

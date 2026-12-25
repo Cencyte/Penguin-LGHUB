@@ -38,11 +38,13 @@ class CheckPresentationTests(unittest.TestCase):
                     presented = host_preflight.inventory(env, Path(tmp), lambda *e: events.append(e))
                 self.assertEqual(plain, presented)
                 self.assertTrue(any('namespace test failed' in e for e in presented['errors']))
+                self.assertTrue(any('bwrap overlay probe failed' in e for e in presented['errors']))
                 self.assertEqual(any('portal fixture' == e for e in presented['errors']), session == 'wayland')
                 self.assertEqual('bridge unverified' in presented['warnings'], session == 'wayland')
-                self.assertEqual(len(events), 10 if session == 'wayland' else 9)
+                self.assertEqual(len(events), 11 if session == 'wayland' else 10)
                 self.assertIn(('Desktop', 'Check native application-profile observer support'), events)
-                self.assertEqual(events[-1], ('Verify', 'Test an isolated user namespace'))
+                self.assertEqual(events[-2], ('Verify', 'Test an isolated user namespace'))
+                self.assertEqual(events[-1], ('Verify', 'Test the isolated overlay filesystem needed by UI validation'))
                 self.assertTrue(all(c in installer_ui.STYLE['category_colors'] for c, _ in events))
 
     def test_check_only_logs_progress_and_keeps_failure_exit_status(self):
@@ -62,7 +64,8 @@ class CheckPresentationTests(unittest.TestCase):
                          patch.object(install.os, 'geteuid', return_value=1000), \
                          patch.object(install.host_preflight, 'inventory', side_effect=inventory), \
                          patch.object(install, 'pipeline') as pipeline, contextlib.redirect_stdout(output):
-                        code = install.main(['--check'] + (['--verbose'] if verbose else []))
+                        code = install.main(['--check', '--directory', str(Path(tmp) / 'install')] +
+                                            (['--verbose'] if verbose else []))
                     self.assertEqual(code, int(blocked));pipeline.assert_not_called()
                     log = next(Path(tmp).rglob('*.log')).read_text()
                     for heading in ('[System] Inspect fixture host...', '[Verify] Check fixture namespace...'):
@@ -263,8 +266,9 @@ class CheckPresentationTests(unittest.TestCase):
              patch.object(profile_support,'inspect',return_value={'errors':[]}), \
              patch.object(host_preflight,'capture',return_value={'status':1,'output':'fixture denial'}):
             report=host_preflight.inventory({'XDG_SESSION_TYPE':'x11'},Path(tmp),result=lambda *row:events.append(row))
-        self.assertEqual(events[-1],('Verify','Test an isolated user namespace','FAIL'))
-        self.assertTrue(all(row[-1]=='OK' for row in events[:-1]))
+        self.assertEqual(events[-2],('Verify','Test an isolated user namespace','FAIL'))
+        self.assertEqual(events[-1],('Verify','Test the isolated overlay filesystem needed by UI validation','FAIL'))
+        self.assertTrue(all(row[-1]=='OK' for row in events[:-2]))
         self.assertEqual([row[-1] for row in events],[row['status'] for row in report['checks']])
 
     def test_konsole_uses_rgba_and_artwork_keeps_native_size_and_transparent_corners(self):
